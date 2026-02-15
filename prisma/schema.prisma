@@ -3,8 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
-  url      = "mysql://copywael:St%401088371529@91.98.150.167:3306/copywael"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -23,8 +23,8 @@ model Project {
   id          String   @id @default(uuid())
   name        String
   clientName  String
-  description String   @db.Text
-  content     String   @db.LongText
+  description String
+  content     String
   status      String   @default("active")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -41,7 +41,7 @@ model Project {
 model Block {
   id        String   @id @default(uuid())
   title     String
-  content   String   @db.LongText
+  content   String
   order     Int      @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -51,13 +51,13 @@ model Block {
 }
 
 model File {
-  id       String @id @default(uuid())
+  id       String  @id @default(uuid())
   url      String
   name     String
   size     Int
   type     String
-  fileType String @default("file")
-  content  String? @db.Text
+  fileType String  @default("file")
+  content  String?
 
   createdAt DateTime @default(now())
 
@@ -68,7 +68,7 @@ model File {
 model ChatMessage {
   id        String   @id @default(uuid())
   role      String
-  content   String   @db.LongText
+  content   String
   createdAt DateTime @default(now())
 
   projectId String
@@ -77,45 +77,45 @@ model ChatMessage {
 
 model StartSection {
   id               String  @id @default(uuid())
-  projectOverview  String  @db.Text
-  generalGoal      String  @db.Text
+  projectOverview  String
+  generalGoal      String
   
   // Ideal Client
-  idealClientDemographics String? @db.Text
-  idealClientPainPoints   String? @db.Text
-  idealClientGoals        String? @db.Text
-  idealClientObjections   String? @db.Text
+  idealClientDemographics String?
+  idealClientPainPoints   String?
+  idealClientGoals        String?
+  idealClientObjections   String?
 
   // Project Understanding
-  projectUnderstandingProblem     String? @db.Text
-  projectUnderstandingSolution    String? @db.Text
-  projectUnderstandingUniqueValue String? @db.Text
+  projectUnderstandingProblem     String?
+  projectUnderstandingSolution    String?
+  projectUnderstandingUniqueValue String?
 
   // Framework - What
-  frameworkWhatProblemSolved  String? @db.Text
-  frameworkWhatMechanism      String? @db.Text
-  frameworkWhatFeatures       String? @db.Text
-  frameworkWhatPrice          String? @db.Text
-  frameworkWhatRequirements   String? @db.Text
+  frameworkWhatProblemSolved  String?
+  frameworkWhatMechanism      String?
+  frameworkWhatFeatures       String?
+  frameworkWhatPrice          String?
+  frameworkWhatRequirements   String?
 
   // Framework - Who
-  frameworkWhoDemographics String? @db.Text
-  frameworkWhoInterests    String? @db.Text
-  frameworkWhoDesires      String? @db.Text
-  frameworkWhoChallenges   String? @db.Text
-  frameworkWhoPerspective  String? @db.Text
+  frameworkWhoDemographics String?
+  frameworkWhoInterests    String?
+  frameworkWhoDesires      String?
+  frameworkWhoChallenges   String?
+  frameworkWhoPerspective  String?
 
   // Framework - Why
-  frameworkWhyBuyProduct  String? @db.Text
-  frameworkWhyBuyFromYou  String? @db.Text
-  frameworkWhyNotBuy      String? @db.Text
-  frameworkWhyUsp         String? @db.Text
+  frameworkWhyBuyProduct  String?
+  frameworkWhyBuyFromYou  String?
+  frameworkWhyNotBuy      String?
+  frameworkWhyUsp         String?
 
   // Framework - How
-  frameworkHowItWorks           String? @db.Text
-  frameworkHowValueAdded        String? @db.Text
-  frameworkHowObjectionHandling String? @db.Text
-  frameworkHowFaq               String? @db.Text
+  frameworkHowItWorks           String?
+  frameworkHowValueAdded        String?
+  frameworkHowObjectionHandling String?
+  frameworkHowFaq               String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
