@@ -5,12 +5,4 @@ export default defineConfig({
   migrations: {
     path: "prisma/migrations",
   },
-  datasource: {
-    provider: "postgresql",
-    url: env("DATABASE_URL"),
-  },
 });
-
-function env(name: string): string {
-  return process.env[name] || "";
-}
