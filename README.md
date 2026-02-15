@@ -118,16 +118,55 @@ npm run dev
 
 ## 🔧 النشر
 
-### بناء للإنتاج
+### النشر على ServerAvatar (مُستضاف ذاتياً)
+
+1. **رفع الملفات**:
 ```bash
-npm run build
-npm start
+# ضغط المشروع (بدون node_modules)
+zip -r project-manager.zip my-app -x "my-app/node_modules/*" "my-app/.next/*"
 ```
+
+2. **على الخادم (ServerAvatar)**:
+```bash
+cd /home/username
+unzip project-manager.zip
+cd my-app
+
+# إنشاء .env.local
+nano .env.local
+# أضف:
+# DATABASE_URL="mysql://copywael:St%401088371529@localhost:3306/copywael"
+# NEXTAUTH_URL="http://91.98.150.167"
+# CLOUDINARY_CLOUD_NAME=...
+
+# تشغيل سكربت النشر
+./deploy.sh
+```
+
+3. **إعداد Nginx**:
+```nginx
+server {
+    listen 80;
+    server_name 91.98.150.167;
+    
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+```
+
+📖 **تفاصيل أكثر**: راجع [DEPLOY_SERVERAVATAR.md](DEPLOY_SERVERAVATAR.md)
 
 ### متطلبات الخادم
 - Node.js 18+
-- MySQL 8+
-- متغيرات البيئة مهيأة
+- MySQL 8+ (موجود على نفس الخادم)
+- PM2 (لإدارة العمليات)
+- Nginx (Reverse Proxy)
 
 ## 🤝 المساهمة
 
