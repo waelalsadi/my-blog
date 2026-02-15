@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+npm-debug.log
+yarn-error.log
+.DS_Store
+*.log
+logs
+.env.local
+.vscode
+.idea
+dist
+build
+coverage
+.cache
